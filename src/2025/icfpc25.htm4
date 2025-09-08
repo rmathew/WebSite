@@ -1,0 +1,111 @@
+m4_define(`m4_post_date', `2025-09-08')m4_dnl
+m4_define(`m4_post_title', `ICFPC 2025')m4_dnl
+m4_include(`posttrans.m4')m4_dnl
+m4_begin_post
+<p>
+I just finished taking part in <a
+href="https://icfpcontest2025.github.io/">ICFPC 2025</a> over the weekend. This
+was a nice contest with a deceptively simple task that turned out to be quite
+hard. It did not require <em>any</em> familiarity with <a
+href="https://en.wikipedia.org/wiki/Functional_programming">Functional
+Programming</a> concepts. I had a lot of fun during the contest, but did not
+have any breakthrough in actually solving the problems. In other words, I
+continue the glorious tradition from past years.
+m4_begin_post_rest
+<p>
+The <a href="https://icfpcontest2025.github.io/task.html">task</a> this year
+was inspired by the novel &ldquo;<a href="m4_root_dir/2018/nameofrose.html">The
+Name Of The Rose</a>&rdquo; by Umberto Eco &ndash; William of <a
+href="https://en.wikipedia.org/wiki/John_Backus">Backus</a> and Adso of <a
+href="https://en.wikipedia.org/wiki/Robin_Milner">Milner</a> travel to the
+monastery of St. <a
+href="https://en.wikipedia.org/wiki/Stephen_Cole_Kleene">Kleene</a>, where
+they would like to map out the renowned Library Of Lambdas despite the
+machinations of the jealous librarian <a
+href="https://en.wikipedia.org/wiki/Alonzo_Church">Alonzo</a> of <a
+href="https://en.wikipedia.org/wiki/Haskell_Curry">Curry</a>. (Yes, there are
+<em>so many</em> references to famous people in Functional Programming.) They
+must map out the library during surreptitious expeditions at night based on
+planned traversals through its rooms and only partial records of the
+room-labels. They had to minimize the number of such expeditions, as each
+expedition incurred a risk of getting caught.
+<p>
+I chose to solve the problem this year using Go. I was able to solve the
+sample problem both manually and programmatically in a day, but only because it
+used distinct room-labels. The complications of distinct rooms having the same
+room-label, doors leading back to the same room or even back to themselves, the
+randomization of the problem during each attempt, etc. meant that the task was
+quite difficult to solve reliably. In the end, I committed a broken
+implementation because I could not continue beyond the contest-end due to the
+server being turned down (probably to limit AWS bills for the organizers). That
+was a bummer. Despite that sorry end to the contest, I had loads of fun trying
+to come up with heuristics to solve this task during the given time.
+<p>
+For each attempt, I just generated a single plan of the maximum allowed length
+comprising traversals through random doors of whichever room I found myself in.
+If I was lucky, I would get enough information back through the recorded
+room-labels to reconstruct a map that was equivalent to the original map of the
+library. To reconstruct the map using the recorded observations, I initially
+marked each observation as a potentially distinct &ldquo;phantom&rdquo; room.
+Then I turned each exit discrepancy into a &ldquo;real&rdquo; room (e.g. if you
+see that the door numbered <code>x</code> in a room labeled <code>A</code> leads
+to a room labeled <code>B</code> in one instance, but one labeled <code>C</code>
+in another, they must be distinct rooms). Then I tried to find common sub-paths
+of a certain minimum length in the overall traversal that strongly hinted at a
+the same set of rooms being visited (e.g. you see <code>A2B3C2D1A</code> once
+and then again the same pattern a while later). I wanted to use these findings
+to reduce the number of phantom rooms by clustering more and more of them
+together, but I ran out of time (and access to the server).
+<p>
+One of the weird things about this year&rsquo;s contest was that initially there
+was no limit on the lengths of the expedition and the number of attempts to
+solve a given problem. This meant that several teams got &ldquo;perfect&rdquo;
+scores during the Lightning Round by just trying out different route-plans until
+they got lucky in making a correct guess. The organizers then put a limit of
+<code>18&times;n</code> on the length of the expedition (where <code>n</code>
+was the size of the problem), which made it harder to get lucky. For the
+problems in the General Round from the Addendum, the limit was further reduced
+to <code>6&times;n</code> <em>and</em> they could only be solved by employing
+additional markers for the room-labels, which made it even harder to get lucky
+with the right guess.
+<p>
+Another weird thing about this year&rsquo;s contest was that there was a single
+person who was the primary organizer of contest, but they had some obligations
+during this period that made them take at least two long-distance flights (about
+15 hours). This severely limited their availability, although there was a
+secondary organizer available to address contestant queries. Thankfully there
+were no major issues during this period.
+<p>
+Continuing my experiment from <a href="m4_root_dir/2024/icfpc24.html">last
+year</a>, I once again tried to see if ChatGPT, Gemini, et al could help me
+come up with a better solution. The models were a bit more helpful this time,
+but I ended up having to do the bulk of the work myself. More than a year of
+progress, but their utility on such problems has only improved marginally. (Or
+maybe I just have not improved in my prompting skills &ndash; I am still
+&ldquo;holding it wrong&rdquo;, as they say.)
+<p>
+Interestingly, some of the contestants reported success with using a <a
+href="https://en.wikipedia.org/wiki/SAT_solver">SAT Solver</a> (including
+multi-year champions <a href="https://icfpc-unagi.github.io/">Team Unagi</a>,
+who uploaded their Rust-based solution <a
+href="https://github.com/icfpc-unagi/icfpc2025">here</a>. Others tried to use
+random walks with <a
+href="https://en.wikipedia.org/wiki/Simulated_annealing">Simulated Annealing</a>
+(including regular participants and winners like <a
+href="https://github.com/murmour/icfpc-2025-wbm">Wild Bashkort Mages</a> and <a
+href="http://www.sawicki.us/icfp/2025/">Frictionless Bananas</a>).
+<p>
+As a sign of the times, <a href="https://discord.gg/HtXttgvCeP">Discord</a> was
+once again the primary mechanism for communicating with the organizers and with
+other contestants. There were a few announcements and teasers on Twitter and on
+BlueSky for sure, but nothing substantial beyond that. The <a
+href="https://old.reddit.com/r/icfpcontest/">/r/icfpcontest</a> sub-Reddit has
+sadly been effectively dead for the past couple of years or so. There were no
+mailing-lists set up this year.
+<p>
+The source-code for my attempt this year can be found <a
+href="https://github.com/rmathew/icfpc/">on GitHub</a>, <a
+href="https://gitlab.com/rmathew/ICFPC">on GitLab</a>, and <a
+href="https://bitbucket.org/rmathew/icfpc/src">on Bitbucket</a>.
+m4_end_post_rest
+m4_end_post
