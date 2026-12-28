@@ -1,0 +1,65 @@
+m4_define(`m4_post_date', `2026-12-28')m4_dnl
+m4_define(`m4_post_title', `&ldquo;Project Hail Mary&rdquo;')m4_dnl
+m4_include(`posttrans.m4')m4_dnl
+m4_begin_post
+<p>
+I wanted to read the science fiction novel <a
+href="https://en.wikipedia.org/wiki/Project_Hail_Mary">Project Hail Mary</a> by
+<a href="https://en.wikipedia.org/wiki/Andy_Weir">Andy Weir</a> <em>before</em>
+watching <a href="https://en.wikipedia.org/wiki/Project_Hail_Mary_(film)">the
+eponymous film</a>. That is because I have generally found that book
+adaptations drop a lot of things in the service of popular cinema. This novel is
+a fun and gripping read (almost as if it was written to be made into a movie),
+with a little too much &ldquo;science&rdquo; than &ldquo;fiction&rdquo; for my
+taste.
+m4_begin_post_rest
+m4_display_book( `0593135229', `1529157463')
+<p>
+Some time in the near future, scientists discover that our Sun has started
+dimming at an exponential rate, which would eventually cause a deep ice age on
+Earth within a couple of decades that would lead to the extinction of humans.
+They also observe a mysterious &ldquo;Petrova Line&rdquo; of infrared radiation
+forming an arc from our Sun to the planet Venus. The governments of the world
+hurriedly cooperate to stave off this catastrophic event. They create a task
+force led by Eva Stratt of the European Space Agency and vest her with complete
+unilateral authority to solve this problem by any means necessary, putting all
+the world&rsquo;s resources at her disposal.
+<p>
+Eva recruits Ryland Grace, a junior high school teacher with a passion for
+science and teaching and with a PhD in molecular biology, to study a sample
+from the Petrova Line. Ryland finds mysterious single-celled organisms in the
+sample and names them &ldquo;Astrophage&rdquo;. These organisms absorb energy
+from the Sun and carbon dioxide from Venus to reproduce. Their
+population-growth was causing the Sun to become dimmer and dimmer. Based on
+observations by amateur astronomers around the world, scientists find that other
+stars in the neighborhood have <em>also</em> been dimming along with the Sun,
+<em>except</em> for Tau Ceti.
+<p>
+Astrophages seem to be able to convert mass into energy and vice versa, so the
+task force creates a ship called &ldquo;Hail Mary&rdquo; that is powered by
+Astrophages. They send it on a one-way suicidal mission to Tau Ceti (not
+enough fuel could be created in time) to investigate why it is unaffected by
+the Astrophage infection and to find a way to save our Sun. Only Ryland
+survives the long term coma induced for the trip, but does not recall anything
+at first after emerging from it. He finds that <em>another</em> alien ship has
+also arrived at Tau Ceti, with only a single survivor. Together they must find
+a way to communicate with each other so that they can find a way together to
+save their respective stars. While undertaking the mission, Ryland slowly
+recovers bits and pieces of his memories and puts together how he came to be on
+this mission.
+<p>
+This is a story of survival and friendship. There are quite a few plot-twists
+that keep you engaged throughout (a little too many in my opinion). It is quite
+interesting to see how the two manage to combine their strengths to overcome
+several obstacles and form a deep bond of friendship. The &ldquo;science&rdquo;
+part can be little overwhelming if you are not interested in it (or have
+forgotten what was taught in your high school science classes). It could have
+been tempered a bit, in my opinion, without making this novel any less
+interesting.
+<p>
+I still have not watched the eponymous film, so it remains to be seen how well
+it has adapted the novel for a mass audience. The book is quite entertaining on
+its own.
+<p>
+m4_end_post_rest
+m4_end_post
